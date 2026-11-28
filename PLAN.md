@@ -48,10 +48,11 @@ Documentation Fidelity Juror, Release Integrity Juror (Baysöz Labs
 - [x] Record unanimous verdict: **UNANIMOUS PASS**, signed off by Baysöz Labs
       <baysozlabs@proton.me>.
 
-## Phase 5 — Release (in progress)
+## Phase 5 — Release (complete)
 
-- [ ] Create public repository under `yazilimbaysoz-svg` with crisp description and topics.
-- [ ] Write `/home/runner/work/yazilimbaysoz-svg/yazilimbaysoz-svg/.factory-result.json`.
-- [ ] Do not touch any other showcase workspace file.
+- [x] Create public repository under `yazilimbaysoz-svg` with crisp description and topics:
+      https://github.com/yazilimbaysoz-svg/baysoz-groklattice
+- [x] Write `/home/runner/work/yazilimbaysoz-svg/yazilimbaysoz-svg/.factory-result.json`.
+- [x] Do not touch any other showcase workspace file.
 
 Owner: Baysöz Labs <baysozlabs@proton.me>.

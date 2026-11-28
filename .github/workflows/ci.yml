@@ -1,0 +1,47 @@
+# Baysöz Labs <baysozlabs@proton.me> — baysoz-groklattice CI
+name: ci
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Create environment
+        run: uv venv
+
+      - name: Install project
+        run: uv pip install -e .
+
+      - name: Install pytest and ruff
+        run: uv pip install pytest ruff
+
+      - name: Tests
+        run: uv run pytest -q
+
+      - name: Lint and static security
+        run: uv run ruff check --select E,F,W,S,B .
+
+      - name: Semgrep default ruleset
+        run: uv run --with semgrep semgrep --config p/default --error .
+
+      - name: Tribunal self-check
+        run: uv run baysoz-groklattice self-check

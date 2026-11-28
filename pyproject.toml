@@ -1,0 +1,58 @@
+# Baysöz Labs <baysozlabs@proton.me> — baysoz-groklattice
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-groklattice"
+version = "1.0.0"
+description = "Offline Grok parser dialect-portability and ReDoS conformance oracle with SARIF CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Baysöz Labs", email = "baysozlabs@proton.me" },
+]
+maintainers = [
+    { name = "Baysöz Labs", email = "baysozlabs@proton.me" },
+]
+keywords = [
+    "observability",
+    "grok",
+    "log-parsing",
+    "sarif",
+    "redos",
+    "conformance",
+    "ci-gate",
+    "baysöz-labs",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Monitoring",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.scripts]
+baysoz-groklattice = "baysoz_groklattice.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_groklattice"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
